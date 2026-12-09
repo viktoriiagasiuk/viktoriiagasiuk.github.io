@@ -1,5 +1,54 @@
 
 /* =================================
+   THEME COLORS
+================================= */
+
+:root {
+    color-scheme: light;
+
+    --page-bg: #f4f6fa;
+    --card-bg: #ffffff;
+    --text-main: #263247;
+    --text-heading: #1e3150;
+    --text-secondary: #586477;
+    --accent: #477fc9;
+
+    --project-bg: linear-gradient(145deg, #f8faff, #edf3fc);
+    --project-border: #e0e9f6;
+
+    --skill-bg: #f4f7fc;
+
+    --tag-bg: #dce9fb;
+    --tag-text: #315e9c;
+
+    --soft-border: #dce5f1;
+}
+
+/* Dark theme */
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --page-bg: #151b27;
+    --card-bg: #202a3a;
+    --text-main: #e1e8f2;
+    --text-heading: #f0f4fa;
+    --text-secondary: #b4c0d0;
+    --accent: #91bdff;
+
+    --project-bg: linear-gradient(145deg, #263449, #202c3e);
+    --project-border: #3b4b62;
+
+    --skill-bg: #263449;
+
+    --tag-bg: #354d6d;
+    --tag-text: #c4dcff;
+
+    --soft-border: #40516a;
+}
+
+
+/* =================================
    GENERAL STYLES
 ================================= */
 
@@ -17,8 +66,9 @@ html {
 body {
     font-family: Arial, sans-serif;
     line-height: 1.7;
-    color: #263247;
-    background-color: #f4f6fa;
+    color: var(--text-main);
+    background-color: var(--page-bg);
+    transition: background-color 0.3s, color 0.3s;
 }
 
 a {
@@ -37,7 +87,7 @@ main {
 ================================= */
 
 .site-header {
-    width: 100%
+    width: 100%;
     min-height: 600px;
     position: relative;
     color: white;
@@ -85,7 +135,7 @@ main {
 
 .nav-links {
     display: flex;
-    allign-items: center;
+    align-items: center;
     flex-wrap: wrap;
     gap: 25px;
 }
@@ -99,6 +149,24 @@ main {
 
 .nav-links a:hover {
     color: #83b9ff;
+}
+
+/* Theme toggle button */
+
+.theme-button {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.theme-button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: scale(1.1);
 }
 
 /* Header introduction */
@@ -163,7 +231,7 @@ main {
     justify-content: space-between;
     gap: 60px;
 
-    background-color: white;
+    background-color: var(--card-bg);
     padding: 55px;
     margin-bottom: 30px;
     border-radius: 16px;
@@ -176,20 +244,20 @@ main {
 }
 
 .hero-text h2 {
-    color: #1e3150;
+    color: var(--text-heading);
     font-size: 40px;
     line-height: 1.2;
     margin-bottom: 10px;
 }
 
 .hero-text h3 {
-    color: #477fc9;
+    color: var(--accent);
     font-size: 22px;
     margin-bottom: 18px;
 }
 
 .hero-text p:not(.section-label) {
-    color: #586477;
+    color: var(--text-secondary);
     margin-bottom: 22px;
 }
 
@@ -223,7 +291,7 @@ main {
 ================================= */
 
 .content-section {
-    background-color: white;
+    background-color: var(--card-bg);
     padding: 45px;
     margin-bottom: 30px;
     border-radius: 16px;
@@ -231,7 +299,7 @@ main {
 }
 
 .content-section h2 {
-    color: #1e3150;
+    color: var(--text-heading);
     font-size: 32px;
     margin-bottom: 20px;
 }
@@ -241,7 +309,7 @@ main {
 }
 
 .about-content p {
-    color: #586477;
+    color: var(--text-secondary);
     margin-bottom: 15px;
 }
 
@@ -251,7 +319,7 @@ main {
 ================================= */
 
 .section-intro {
-    color: #68758a;
+    color: var(--text-secondary);
     margin-bottom: 25px;
 }
 
@@ -263,8 +331,8 @@ main {
 
 .project-card {
     position: relative;
-    background: linear-gradient(145deg, #f8faff, #edf3fc);
-    border: 1px solid #e0e9f6;
+    background: var(--project-bg);
+    border: 1px solid var(--project-border);
     border-radius: 13px;
     padding: 25px;
     transition: transform 0.3s, box-shadow 0.3s;
@@ -285,13 +353,13 @@ main {
 }
 
 .project-card h3 {
-    color: #243b60;
+    color: var(--text-heading);
     font-size: 21px;
     margin-bottom: 12px;
 }
 
 .project-card p {
-    color: #5e6b7f;
+    color: var(--text-secondary);
     font-size: 14px;
     margin-bottom: 18px;
 }
@@ -304,8 +372,8 @@ main {
 }
 
 .tags span {
-    background-color: #dce9fb;
-    color: #315e9c;
+    background-color: var(--tag-bg);
+    color: var(--tag-text);
     padding: 5px 10px;
     border-radius: 20px;
     font-size: 11px;
@@ -313,7 +381,7 @@ main {
 }
 
 .project-card .project-note {
-    border-top: 1px solid #dce5f1;
+    border-top: 1px solid var(--soft-border);
     padding-top: 12px;
     margin-bottom: 0;
     font-size: 12px;
@@ -321,7 +389,7 @@ main {
 }
 
 .project-disclaimer {
-    color: #788397;
+    color: var(--text-secondary);
     font-size: 12px;
     margin-top: 22px;
 }
@@ -338,20 +406,20 @@ main {
 }
 
 .skill-card {
-    background-color: #f4f7fc;
+    background-color: var(--skill-bg);
     padding: 25px;
     border-radius: 12px;
     border-left: 4px solid #6b9de8;
 }
 
 .skill-card h3 {
-    color: #29466e;
+    color: var(--text-heading);
     margin-bottom: 15px;
 }
 
 .skill-card ul {
     padding-left: 20px;
-    color: #59677b;
+    color: var(--text-secondary);
 }
 
 .skill-card li {
@@ -381,12 +449,12 @@ main {
 }
 
 .experience-item h3 {
-    color: #29466e;
+    color: var(--text-heading);
     margin-bottom: 8px;
 }
 
 .experience-item p {
-    color: #59677b;
+    color: var(--text-secondary);
 }
 
 
@@ -446,7 +514,7 @@ main {
 }
 
 .contact-section > p:not(.section-label) {
-    color: #68758a;
+    color: var(--text-secondary);
     margin-bottom: 25px;
 }
 
@@ -458,8 +526,8 @@ main {
 }
 
 .contact-links a {
-    color: #315e9c;
-    background-color: #edf3fc;
+    color: var(--tag-text);
+    background-color: var(--tag-bg);
     padding: 10px 20px;
     border-radius: 7px;
     font-weight: bold;
@@ -467,7 +535,7 @@ main {
 }
 
 .contact-links a:hover {
-    background-color: #d9e8fb;
+    background-color: var(--soft-border);
 }
 
 
@@ -555,12 +623,12 @@ footer a {
         padding: 140px 25px;
     }
 
-   .logo {
-       color: white;
-       font-size: 22px;
-       font-weight: bold;
-       letter-spacing: 1px;
-   }
+    .logo {
+        color: white;
+        font-size: 22px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
 
     .hero {
         flex-direction: column-reverse;
