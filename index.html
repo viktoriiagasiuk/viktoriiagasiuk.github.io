@@ -23,11 +23,11 @@
                 <a href="#experience">Experience</a>
                 <a href="#resume">Resume</a>
                 <a href="#contact">Contact</a>
-                <button id="theme-toggle" class="theme-button"
-                    aria-label="Switch to dark mode">
-                    🌙
-                </button>
             </div>
+            <button id="theme-toggle" class="theme-button"
+                aria-label="Switch to dark mode">
+                🌙
+            </button>
         </nav>
 
         <div class="header-content">
@@ -317,6 +317,44 @@
         <p>© 2026 Viktoriia Gasiuk</p>
         <a href="#top">Back to Top ↑</a>
     </footer>
+<script>
+    const themeButton = document.getElementById("theme-toggle");
 
+    // Load the saved theme
+    const savedTheme = localStorage.getItem("theme");
+
+    if (savedTheme) {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+    }
+
+    // Update the button icon
+    function updateButton() {
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+
+        themeButton.textContent =
+            currentTheme === "dark" ? "☀️" : "🌙";
+
+        themeButton.setAttribute(
+            "aria-label",
+            currentTheme === "dark"
+                ? "Switch to light mode"
+                : "Switch to dark mode"
+        );
+    }
+
+    updateButton();
+
+    // Switch themes
+    themeButton.addEventListener("click", function () {
+        const currentTheme =
+            document.documentElement.getAttribute("data-theme");
+        const newTheme =
+            currentTheme === "dark" ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", newTheme);
+        localStorage.setItem("theme", newTheme);
+        updateButton();
+    });
+</script>
 </body>
 </html>
